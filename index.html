@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Page-specific tags (title, description, canonical, Open Graph, Twitter)
+      are generated from src/content/site.ts by scripts/prerender.mjs at build time.
+    -->
+    <!--head:start-->
+    <title>Abdul Wasay | Machine Learning &amp; AI Developer</title>
+    <meta name="description" content="" />
+    <!--head:end-->
+    <meta name="author" content="Abdul Wasay" />
+    <meta name="theme-color" content="#111318" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply the saved (or system) theme before first paint, and mark that JS is
+      // running so scroll-reveal styles only apply when they can be undone.
+      ;(function () {
+        var d = document.documentElement
+        d.classList.add('js')
+        try {
+          var t = localStorage.getItem('theme')
+          if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+          d.dataset.theme = t
+          if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f2f4f8'
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

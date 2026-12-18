@@ -1,0 +1,7 @@
+services:
+  portfolio:
+    container_name: abdulwasayyy-portfolio
+    build: .
+    ports:
+      - '8080:80'
+    restart: unless-stopped

@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+
+/* Fonts are bundled with the site (no third-party font requests). */
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* Class-based theming: <html data-theme="light"> switches the palette. */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Dark (default) — the brand palette */
+  --bg: #111318;          /* deep graphite */
+  --surface: #1b2029;     /* dark slate */
+  --surface-2: #222835;
+  --line: #2a303c;
+  --line-strong: #3a4252;
+  --text: #f2f4f8;        /* soft off-white */
+  --muted: #9299a8;       /* muted grey */
+  --accent: #5b8cff;      /* electric blue — interaction */
+  --accent-ink: #0d1220;
+  --signal: #45d6d0;      /* cyan — data flow / live */
+  --warn: #e7a35c;
+  --grid: rgb(242 244 248 / 0.035);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #e8ebf1;
+  --line: #d9dde6;
+  --line-strong: #bcc3d0;
+  --text: #111318;
+  --muted: #555c6b;
+  --accent: #2f5fd9;
+  --accent-ink: #ffffff;
+  --signal: #0b6e6a;
+  --warn: #93550f;
+  --grid: rgb(17 19 24 / 0.05);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-signal: var(--signal);
+  --color-warn: var(--warn);
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Faint engineering grid behind the page. */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Small monospace "trace" label, e.g. [03] systems.featured */
+.trace {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Scroll reveal — only hidden when JS is running (html.js), so content is
+   always visible to crawlers, no-JS visitors and reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Architecture diagrams                                               */
+/* ------------------------------------------------------------------ */
+
+.diagram .packet {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* connectors draw themselves in, nodes fade up, in pipeline order */
+  .js .diagram .edge {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease var(--delay, 0ms),
+      stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1) var(--delay, 0ms),
+      stroke 0.2s;
+  }
+  .js .diagram .edge:not(.edge-dashed) {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+  }
+  .js .diagram.is-drawn .edge {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  .js .diagram .node,
+  .js .diagram .edge-label {
+    opacity: 0;
+    transform: translateY(6px);
+    transform-box: fill-box;
+    transition:
+      opacity 0.5s ease var(--delay, 0ms),
+      transform 0.5s ease var(--delay, 0ms);
+  }
+  .js .diagram.is-drawn .node,
+  .js .diagram.is-drawn .edge-label {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* small data packets travelling along the connectors, a few at a time */
+  .diagram.is-drawn .packet {
+    display: block;
+    opacity: 0;
+    offset-rotate: 0deg;
+    animation: packet 7s linear var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes packet {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  24%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}

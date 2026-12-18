@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (the LinkedIn / social sharing preview, 1200×630).
+  Regenerate with:  node scripts/social/render.mjs   (requires Playwright)
+-->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Display'; src: url('../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'); font-weight: 200 800; }
+  @font-face { font-family: 'Sans'; src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Mono'; src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2'); font-weight: 100 800; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #111318; color: #f2f4f8; font-family: 'Sans'; overflow: hidden; position: relative; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgb(242 244 248 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(242 244 248 / .045) 1px, transparent 1px); background-size: 48px 48px; }
+  .wrap { position: absolute; inset: 72px 80px; display: flex; flex-direction: column; }
+  .trace { font-family: 'Mono'; font-size: 20px; color: #9299a8; display: flex; gap: 14px; align-items: center; }
+  .trace b { color: #5b8cff; font-weight: 400; }
+  h1 { font-family: 'Display'; font-weight: 600; font-size: 132px; line-height: .9; letter-spacing: -0.045em; margin-top: 44px; }
+  h1 span { color: #9299a8; }
+  h1 i { color: #5b8cff; font-style: normal; }
+  .role { margin-top: 34px; font-family: 'Mono'; font-size: 28px; color: #45d6d0; display: flex; align-items: center; gap: 16px; }
+  .role::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #45d6d0; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-family: 'Mono'; font-size: 22px; color: #9299a8; }
+  .foot .topics { color: #c9cdd6; font-family: 'Sans'; font-size: 26px; }
+  svg { position: absolute; right: 70px; top: 96px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <!-- a small pipeline: data → embeddings → vector store → agent → answer -->
+  <svg width="380" height="300" viewBox="0 0 380 300" fill="none">
+    <g stroke="#3a4252" stroke-width="2">
+      <path d="M40 60 L150 60 L150 150 L260 150" /><path d="M260 150 L340 90" /><path d="M260 150 L340 230" stroke-dasharray="6 6"/>
+      <path d="M40 240 L150 240 L150 150" />
+    </g>
+    <g stroke="#45d6d0" stroke-width="2" stroke-dasharray="4 6"><path d="M150 150 L260 150"/></g>
+    <circle cx="40" cy="60" r="10" fill="#1b2029" stroke="#9299a8" stroke-width="2"/>
+    <circle cx="40" cy="240" r="10" fill="#1b2029" stroke="#9299a8" stroke-width="2"/>
+    <circle cx="150" cy="150" r="14" fill="#1b2029" stroke="#45d6d0" stroke-width="2.5"/>
+    <circle cx="260" cy="150" r="18" fill="#5b8cff"/>
+    <circle cx="340" cy="90" r="11" fill="#1b2029" stroke="#45d6d0" stroke-width="2"/>
+    <circle cx="340" cy="230" r="11" fill="#1b2029" stroke="#e7a35c" stroke-width="2"/>
+  </svg>
+  <div class="wrap">
+    <div class="trace"><b>[00]</b> input — Karachi, Pakistan</div>
+    <h1>Abdul<br /><span>Wasay</span><i>.</i></h1>
+    <div class="role">Machine Learning &amp; AI Developer</div>
+    <div class="foot">
+      <div class="topics">LLM agents · RAG pipelines · Local LLMs · Python automation</div>
+      <div>abdulwasayyy.github.io</div>
+    </div>
+  </div>
+</body>
+</html>

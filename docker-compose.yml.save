@@ -1,0 +1,8 @@
+# Build and run locally:  docker compose up --build
+# Then open http://localhost:8080
+services:
+  portfolio:
+    build: .
+    ports:
+      - '8080:80'
+    restart: unless-stopped
